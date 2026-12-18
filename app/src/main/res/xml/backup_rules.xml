@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="synvorix_encrypted_prefs.xml" />
+    <exclude domain="sharedpref" path="synvorix_device_vault_seed.xml" />
+    <exclude domain="file" path="datastore/synvorix_ai_studio_keys.preferences_pb" />
+</full-backup-content>

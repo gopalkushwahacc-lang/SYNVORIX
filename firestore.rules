@@ -1,0 +1,239 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidEmpireProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.activeTheme is string && data.activeTheme in ['JARVIS', 'MAYA', 'LOVE', 'HACKER', 'COMPUTER_MASTER', 'ENERGY', 'NIGHT', 'DAY'] &&
+             data.autoHourlyTheme is bool &&
+             data.language is string && data.language in ['HINGLISH', 'HI', 'EN'] &&
+             data.companionMode is string && data.companionMode in ['FRIENDLY', 'FUNNY', 'STRICT', 'CARING', 'SERIOUS', 'FAST'] &&
+             data.masterAutomationActive is bool &&
+             data.engineVersion is string && data.engineVersion.size() >= 1 && data.engineVersion.size() <= 20 &&
+             data.totalEarningsInr is number && data.totalEarningsInr >= 0 &&
+             data.totalApiCostInr is number && data.totalApiCostInr >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAiAgent(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 50 &&
+             data.emoji is string && data.emoji.size() >= 1 && data.emoji.size() <= 16 &&
+             data.role is string && data.role.size() >= 2 && data.role.size() <= 160 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
+             data.enabled is bool &&
+             data.status is string && data.status in ['ACTIVE', 'WORKING', 'STANDBY', 'BACKUP_READY'] &&
+             data.performanceScore is int && data.performanceScore >= 0 && data.performanceScore <= 100 &&
+             data.tasksCompleted is int && data.tasksCompleted >= 0 &&
+             data.earningsInr is number && data.earningsInr >= 0 &&
+             data.customFactory is bool &&
+             (!('blueprintPrompt' in data) || (data.blueprintPrompt is string && data.blueprintPrompt.size() <= 1000)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidEarnStream(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.streamNumber is int && data.streamNumber >= 1 && data.streamNumber <= 100000 &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
+             data.platform is string && data.platform.size() >= 1 && data.platform.size() <= 60 &&
+             data.assignedAgent is string && data.assignedAgent.size() >= 2 && data.assignedAgent.size() <= 50 &&
+             data.enabled is bool &&
+             data.profitScore is int && data.profitScore >= 1 && data.profitScore <= 10 &&
+             data.timeScore is int && data.timeScore >= 1 && data.timeScore <= 10 &&
+             data.automationScore is int && data.automationScore >= 1 && data.automationScore <= 10 &&
+             data.scopeScore is int && data.scopeScore >= 1 && data.scopeScore <= 10 &&
+             data.earnedInr is number && data.earnedInr >= 0 &&
+             data.discoveredByAi is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidActivityLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.agentName is string && data.agentName.size() >= 1 && data.agentName.size() <= 50 &&
+             data.actionTitle is string && data.actionTitle.size() >= 2 && data.actionTitle.size() <= 120 &&
+             data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 1000 &&
+             data.category is string && data.category in ['EXECUTION', 'RESEARCH', 'FACTORY', 'SELF_DEV', 'VAULT', 'PAYMENT', 'COMPLIANCE'] &&
+             data.status is string && data.status in ['RUNNING', 'COMPLETED', 'WARNING', 'ERROR'] &&
+             data.earnedDeltaInr is number && data.earnedDeltaInr >= 0 &&
+             data.apiCostInr is number && data.apiCostInr >= 0 &&
+             data.activeTheme is string && data.activeTheme.size() >= 1 && data.activeTheme.size() <= 40 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidVaultKey(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.providerName is string && data.providerName.size() >= 2 && data.providerName.size() <= 60 &&
+             data.keyAlias is string && data.keyAlias.size() >= 2 && data.keyAlias.size() <= 60 &&
+             data.maskedPreview is string && data.maskedPreview.size() >= 2 && data.maskedPreview.size() <= 30 &&
+             data.encryptedCiphertext is string && data.encryptedCiphertext.size() >= 4 && data.encryptedCiphertext.size() <= 2000 &&
+             data.ivBase64 is string && data.ivBase64.size() >= 4 && data.ivBase64.size() <= 128 &&
+             data.rotationVersion is int && data.rotationVersion >= 1 &&
+             data.active is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPayoutRecord(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.platform is string && data.platform.size() >= 2 && data.platform.size() <= 60 &&
+             data.method is string && data.method in ['UPI', 'BANK', 'PAYPAL', 'STRIPE', 'RAZORPAY'] &&
+             data.amountInr is number && data.amountInr >= 0 &&
+             data.taxReserveInr is number && data.taxReserveInr >= 0 &&
+             data.status is string && data.status in ['SETTLED', 'PENDING', 'PROCESSING'] &&
+             (!('referenceNote' in data) || (data.referenceNote is string && data.referenceNote.size() <= 120)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'activeTheme', 'autoHourlyTheme', 'language', 'companionMode', 'masterAutomationActive', 'engineVersion', 'totalEarningsInr', 'totalApiCostInr', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'activeTheme', 'autoHourlyTheme', 'language', 'companionMode', 'masterAutomationActive', 'engineVersion', 'totalEarningsInr', 'totalApiCostInr', 'createdAt', 'updatedAt']) &&
+                       isValidEmpireProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidEmpireProfile(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'activeTheme', 'autoHourlyTheme', 'language', 'companionMode', 'masterAutomationActive', 'engineVersion', 'totalEarningsInr', 'totalApiCostInr', 'updatedAt']);
+
+      allow delete: if isOwner(userId);
+
+      match /agents/{agentId} {
+        allow get: if isOwner(userId) && isValidId(agentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(agentId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'emoji', 'role', 'category', 'enabled', 'status', 'performanceScore', 'tasksCompleted', 'earningsInr', 'customFactory', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'emoji', 'role', 'category', 'enabled', 'status', 'performanceScore', 'tasksCompleted', 'earningsInr', 'customFactory', 'blueprintPrompt', 'createdAt', 'updatedAt']) &&
+                         isValidAiAgent(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(agentId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidAiAgent(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'status', 'performanceScore', 'tasksCompleted', 'earningsInr', 'role', 'blueprintPrompt', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(agentId);
+      }
+
+      match /streams/{streamId} {
+        allow get: if isOwner(userId) && isValidId(streamId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(streamId) &&
+                         incoming().keys().hasAll(['userId', 'streamNumber', 'title', 'category', 'platform', 'assignedAgent', 'enabled', 'profitScore', 'timeScore', 'automationScore', 'scopeScore', 'earnedInr', 'discoveredByAi', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'streamNumber', 'title', 'category', 'platform', 'assignedAgent', 'enabled', 'profitScore', 'timeScore', 'automationScore', 'scopeScore', 'earnedInr', 'discoveredByAi', 'createdAt', 'updatedAt']) &&
+                         isValidEarnStream(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(streamId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidEarnStream(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'assignedAgent', 'profitScore', 'timeScore', 'automationScore', 'scopeScore', 'earnedInr', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(streamId);
+      }
+
+      match /logs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(logId) &&
+                         incoming().keys().hasAll(['userId', 'agentName', 'actionTitle', 'detail', 'category', 'status', 'earnedDeltaInr', 'apiCostInr', 'activeTheme', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'agentName', 'actionTitle', 'detail', 'category', 'status', 'earnedDeltaInr', 'apiCostInr', 'activeTheme', 'createdAt', 'updatedAt']) &&
+                         isValidActivityLog(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(logId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidActivityLog(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['detail', 'status', 'earnedDeltaInr', 'apiCostInr', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+
+      match /vaultKeys/{keyId} {
+        allow get: if isOwner(userId) && isValidId(keyId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(keyId) &&
+                         incoming().keys().hasAll(['userId', 'providerName', 'keyAlias', 'maskedPreview', 'encryptedCiphertext', 'ivBase64', 'rotationVersion', 'active', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'providerName', 'keyAlias', 'maskedPreview', 'encryptedCiphertext', 'ivBase64', 'rotationVersion', 'active', 'createdAt', 'updatedAt']) &&
+                         isValidVaultKey(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(keyId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidVaultKey(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['maskedPreview', 'encryptedCiphertext', 'ivBase64', 'rotationVersion', 'active', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(keyId);
+      }
+
+      match /payouts/{payoutId} {
+        allow get: if isOwner(userId) && isValidId(payoutId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(payoutId) &&
+                         incoming().keys().hasAll(['userId', 'platform', 'method', 'amountInr', 'taxReserveInr', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'platform', 'method', 'amountInr', 'taxReserveInr', 'status', 'referenceNote', 'createdAt', 'updatedAt']) &&
+                         isValidPayoutRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(payoutId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status != 'SETTLED' &&
+                         isValidPayoutRecord(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'referenceNote', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(payoutId);
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="synvorix_exports" path="synvorix_exports/" />
+    <files-path name="synvorix_music" path="synvorix_music/" />
+    <files-path name="synvorix_videos" path="synvorix_videos/" />
+    <files-path name="synvorix_thumbs" path="synvorix_thumbs/" />
+    <files-path name="alex_hunter_assets" path="alex_hunter_assets/" />
+    <cache-path name="qr_shares" path="qr_shares/" />
+    <cache-path name="camera_captures" path="camera_captures/" />
+    <cache-path name="invoice_shares" path="invoice_shares/" />
+</paths>
+

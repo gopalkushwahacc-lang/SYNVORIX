@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "EmpireProfile": {
+      "title": "EmpireProfile",
+      "description": "User's SYNVORIX Command Center profile, active dynamic theme, language, companion mode, and aggregate earnings/API cost.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated owner UID" },
+        "displayName": { "type": "string", "description": "Commander display name" },
+        "activeTheme": { "type": "string", "description": "Currently active SYNVORIX visual theme" },
+        "autoHourlyTheme": { "type": "boolean", "description": "Whether hourly theme rotation is active" },
+        "language": { "type": "string", "description": "UI & companion language: HINGLISH, HI, EN" },
+        "companionMode": { "type": "string", "description": "Active voice/chat mood mode" },
+        "masterAutomationActive": { "type": "boolean", "description": "Master automation ON/OFF state" },
+        "engineVersion": { "type": "string", "description": "Self-development engine version string" },
+        "totalEarningsInr": { "type": "number", "description": "Total tracked earnings in INR" },
+        "totalApiCostInr": { "type": "number", "description": "Total tracked API cost in INR" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "activeTheme",
+        "autoHourlyTheme",
+        "language",
+        "companionMode",
+        "masterAutomationActive",
+        "engineVersion",
+        "totalEarningsInr",
+        "totalApiCostInr",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiAgent": {
+      "title": "AiAgent",
+      "description": "Multi-AI Army agent or AI-Factory custom generated agent.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "emoji": { "type": "string" },
+        "role": { "type": "string" },
+        "category": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "status": { "type": "string" },
+        "performanceScore": { "type": "integer" },
+        "tasksCompleted": { "type": "integer" },
+        "earningsInr": { "type": "number" },
+        "customFactory": { "type": "boolean" },
+        "blueprintPrompt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "name",
+        "emoji",
+        "role",
+        "category",
+        "enabled",
+        "status",
+        "performanceScore",
+        "tasksCompleted",
+        "earningsInr",
+        "customFactory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EarnStream": {
+      "title": "EarnStream",
+      "description": "An unlimited Auto-Earn income stream (50+ seeded + ResearchAI discovered).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "streamNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "platform": { "type": "string" },
+        "assignedAgent": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "profitScore": { "type": "integer" },
+        "timeScore": { "type": "integer" },
+        "automationScore": { "type": "integer" },
+        "scopeScore": { "type": "integer" },
+        "earnedInr": { "type": "number" },
+        "discoveredByAi": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "streamNumber",
+        "title",
+        "category",
+        "platform",
+        "assignedAgent",
+        "enabled",
+        "profitScore",
+        "timeScore",
+        "automationScore",
+        "scopeScore",
+        "earnedInr",
+        "discoveredByAi",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log of every SYNVORIX command, research discovery, AI-Factory build, self-update, or vault access.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "agentName": { "type": "string" },
+        "actionTitle": { "type": "string" },
+        "detail": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string" },
+        "earnedDeltaInr": { "type": "number" },
+        "apiCostInr": { "type": "number" },
+        "activeTheme": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "agentName",
+        "actionTitle",
+        "detail",
+        "category",
+        "status",
+        "earnedDeltaInr",
+        "apiCostInr",
+        "activeTheme",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultKey": {
+      "title": "VaultKey",
+      "description": "AES-256-GCM encrypted API credential entry stored with IV and masked preview only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "keyAlias": { "type": "string" },
+        "maskedPreview": { "type": "string" },
+        "encryptedCiphertext": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "rotationVersion": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "providerName",
+        "keyAlias",
+        "maskedPreview",
+        "encryptedCiphertext",
+        "ivBase64",
+        "rotationVersion",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PayoutRecord": {
+      "title": "PayoutRecord",
+      "description": "Payment tracking and withdrawal history across UPI, Bank, PayPal, Razorpay, and Stripe.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "platform": { "type": "string" },
+        "method": { "type": "string" },
+        "amountInr": { "type": "number" },
+        "taxReserveInr": { "type": "number" },
+        "status": { "type": "string" },
+        "referenceNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "platform",
+        "method",
+        "amountInr",
+        "taxReserveInr",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/EmpireProfile" },
+      "description": "User's SYNVORIX Command Center profile and settings"
+    },
+    "/users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/AiAgent" },
+      "description": "User's Multi-AI Army and AI-Factory custom agents"
+    },
+    "/users/{userId}/streams/{streamId}": {
+      "schema": { "$ref": "#/entities/EarnStream" },
+      "description": "User's unlimited Auto-Earn streams"
+    },
+    "/users/{userId}/logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User's SYNVORIX audit and live work logs"
+    },
+    "/users/{userId}/vaultKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/VaultKey" },
+      "description": "User's AES-256 encrypted API key vault entries"
+    },
+    "/users/{userId}/payouts/{payoutId}": {
+      "schema": { "$ref": "#/entities/PayoutRecord" },
+      "description": "User's payment and tax reserve records"
+    }
+  }
+}
